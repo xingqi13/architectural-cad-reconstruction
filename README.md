@@ -4,7 +4,13 @@
 
 ![技能图标](logo.png)
 
-## 1.1.0 更新
+## WorkBuddy 1.1.3
+
+[下载正式安装包](https://github.com/xingqi13/architectural-cad-reconstruction/releases/download/v1.1.3/WorkBuddy_architectural-cad-reconstruction_1.1.3_WB.zip) · [查看成果示例](https://openboxstudio.cn/products/os_00dea5c3e5630af6)
+
+附件保留平台提交包的原始字节，包内 README 的候选版标记为提交时记录。1.1.3 已在 WorkBuddy 发布。SHA-256 为 `8b67bafca7a266a41d8b71f3437fe2f1eed2f96e87675ffa73076d0c774f09b7`。
+
+在 1.1.2 基础上增加运行环境检查、墙线接缝复量与 DXF 单位不一致提示。
 
 技能入口内置逐层绘图与验收步骤，并附天正修墙角、重合墙定位、带洞宿主保护和小井误识别示例。可直接从技能入口进入[墙体交接手册](references/tarch-joins.md)和[可选脚本说明](references/tools.md)。Windows 原生构件示例需要已安装的兼容天正、AutoCAD 和 pywin32。
 
@@ -28,7 +34,7 @@
 如 WorkBuddy 开放平台要求上传 ZIP，请将仓库内的 `SKILL.md`、`logo.png`、`references/` 和 `scripts/` 放在 ZIP 根目录，而不是再包一层父文件夹。在 Windows PowerShell 中，可以在仓库目录运行：
 
 ```powershell
-Compress-Archive -LiteralPath .\SKILL.md,.\logo.png,.\references,.\scripts -DestinationPath ..\architectural-cad-reconstruction-workbuddy.zip
+Compress-Archive -LiteralPath .\SKILL.md,.\logo.png,.\references,.\scripts,.\LICENSE,.\requirements.txt,.\README.md -DestinationPath ..\architectural-cad-reconstruction-workbuddy.zip
 ```
 
 头像为 512×512 PNG，可在平台要求时单独上传。页面、安装入口和兼容性以所用 WorkBuddy 版本为准。
@@ -60,3 +66,6 @@ python scripts/calibrate_section.py CONTROLS.json --out NEW_REPORT.json
 ## 许可证
 
 本仓库按 [MIT License](LICENSE) 开源。
+
+## 首次试用
+合成练习见 [首次试用检查](references/first-run.md)。处理实际图纸时以当前源图为准。

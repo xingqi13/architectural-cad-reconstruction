@@ -80,6 +80,10 @@ def reference_status(doc, path):
 
 def audit(path, selected, unit_mm, gap_mm, axes_deg, angle_tol):
     doc = ezdxf.readfile(path)
+    header_unit = doc.header.get('$INSUNITS', 0)
+    known_units = {1:25.4, 2:304.8, 4:1, 5:10, 6:1000}
+    expected_mm = known_units.get(header_unit)
+    unit_warning = ('Unknown or unsupported INSUNITS; confirm units independently' if expected_mm is None else ('Supplied unit-mm differs from INSUNITS; confirm scale before interpreting candidates' if not math.isclose(expected_mm, unit_mm, rel_tol=1e-9) else None))
     missing = sorted(selected - {layer.dxf.name for layer in doc.layers})
     if missing:
         raise ValueError('selected DXF layers are missing: ' + ', '.join(missing))
@@ -88,6 +92,7 @@ def audit(path, selected, unit_mm, gap_mm, axes_deg, angle_tol):
     tree = STRtree(geoms) if geoms else None
     eps, tolerance = .01 / unit_mm, gap_mm / unit_mm
     candidates, orthogonal, crosses, overlaps = [], [], [], []
+    junctions = []
     connected, isolated = 0, 0
     for i, row in enumerate(segs):
         g = row['geom']
@@ -103,10 +108,18 @@ def audit(path, selected, unit_mm, gap_mm, axes_deg, angle_tol):
             hits = tree.query(box(end[0] - tolerance, end[1] - tolerance,
                                   end[0] + tolerance, end[1] + tolerance))
             neighbours = [(point.distance(geoms[int(j)]), int(j)) for j in hits if int(j) != i]
+            item = dict(handle=row['handle'], layer=row['layer'], endpoint=end,
+                        near_handle=None, distance_mm=None, status='outside_search')
+            junctions.append(item)
             if not neighbours:
                 isolated += 1
                 continue
             distance, j = min(neighbours)
+            if distance <= tolerance:
+                item.update(near_handle=segs[j]['handle'], near_layer=segs[j]['layer'],
+                            distance_mm=distance * unit_mm,
+                            status='coincident' if distance == 0 else
+                            'within_epsilon' if distance <= eps else 'separated')
             if distance <= eps:
                 connected += 1
             elif distance <= tolerance:
@@ -130,13 +143,15 @@ def audit(path, selected, unit_mm, gap_mm, axes_deg, angle_tol):
                 overlap = g.intersection(other)
                 if overlap.length > eps:
                     overlaps.append({'handles': [row['handle'], segs[j]['handle']],
+                                     'layers': [row['layer'], segs[j]['layer']], 'cross_layer': row['layer'] != segs[j]['layer'],
                                      'overlap_mm': round(overlap.length * unit_mm, 3)})
     return {'input': str(path), 'selected_layers': sorted(selected),
             'drawing_insunits': doc.header.get('$INSUNITS', 0), 'unit_mm_supplied': unit_mm,
+            'unit_mm_header_expected': expected_mm, 'unit_warning': unit_warning,
             'gap_tolerance_mm': gap_mm, 'reference_axes_deg': axes_deg,
             'angle_tolerance_deg': angle_tol, 'segments_checked': len(segs),
             'connected_endpoints': connected, 'isolated_endpoints_outside_tolerance': isolated,
-            'near_gap_candidates': candidates, 'near_orthogonal_candidates': orthogonal,
+            'junction_checks': junctions, 'near_gap_candidates': candidates, 'near_orthogonal_candidates': orthogonal,
             'crossing_candidates': crosses, 'overlap_candidates': overlaps,
             'skipped_types_or_segments': dict(skipped), 'off_or_frozen_layers': disabled,
             'image_and_xref_status': reference_status(doc, path),
@@ -162,6 +177,8 @@ def main():
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(f"Segments: {result['segments_checked']}; near gaps: {len(result['near_gap_candidates'])}; "
           f"crossings: {len(result['crossing_candidates'])}; overlaps: {len(result['overlap_candidates'])}; report: {a.out}")
+    if result['unit_warning']:
+        print('WARNING: ' + result['unit_warning'])
     print('Candidates require architectural review; unhandled object types are listed in the report.')
 
 
