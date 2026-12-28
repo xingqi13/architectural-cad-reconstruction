@@ -1,0 +1,45 @@
+{
+  "units": "mm",
+  "moves": [
+    {
+      "wall": "W5",
+      "coord": "x",
+      "feature": "min_face",
+      "value_mm": 2950,
+      "max_shift_mm": 2,
+      "max_rotation_deg": 0.02,
+      "end_on": "W3",
+      "ref": "Synthetic A: west face at X=2950, T joint on W3"
+    }
+  ],
+  "dimensions": [
+    {
+      "from": [
+        "W4",
+        "max_face"
+      ],
+      "to": [
+        "W5",
+        "min_face"
+      ],
+      "coord": "x",
+      "value_mm": 2850,
+      "tolerance_mm": 0,
+      "ref": "Synthetic A: clear width"
+    },
+    {
+      "from": [
+        "W5",
+        "start"
+      ],
+      "to": [
+        "W5",
+        "end"
+      ],
+      "coord": "y",
+      "value_mm": 4000,
+      "tolerance_mm": 0,
+      "ref": "Synthetic A: axis length"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "purpose": "demo",
+  "units": "mm",
+  "expected_spaces": 2,
+  "outside_access_doors": [
+    "D1"
+  ],
+  "walls": [
+    {
+      "id": "W1",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        2399.4,
+        0.2
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W2",
+      "start": [
+        6000,
+        0
+      ],
+      "end": [
+        6000,
+        1999.75
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W3",
+      "start": [
+        6000,
+        4000
+      ],
+      "end": [
+        0,
+        4000
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W4",
+      "start": [
+        0,
+        4000
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W5",
+      "start": [
+        3000,
+        0
+      ],
+      "end": [
+        3000,
+        4000
+      ],
+      "thickness": 100,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W6",
+      "start": [
+        4400.5,
+        0
+      ],
+      "end": [
+        2400.4,
+        -0.1
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W7",
+      "start": [
+        4399.75,
+        0
+      ],
+      "end": [
+        6000,
+        0
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W8",
+      "start": [
+        6000,
+        4000
+      ],
+      "end": [
+        6000,
+        2000
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "source",
+      "locked": true
+    }
+  ],
+  "openings": [
+    {
+      "id": "D1",
+      "kind": "door",
+      "wall": "W1",
+      "center": [
+        1500,
+        0
+      ],
+      "width": 900,
+      "swing": "left",
+      "evidence": "demo"
+    },
+    {
+      "id": "D2",
+      "kind": "door",
+      "wall": "W5",
+      "center": [
+        3000,
+        2000
+      ],
+      "width": 900,
+      "swing": "left",
+      "evidence": "demo"
+    },
+    {
+      "id": "C1",
+      "kind": "window",
+      "wall": "W3",
+      "center": [
+        1500,
+        4000
+      ],
+      "width": 1200,
+      "evidence": "demo"
+    }
+  ],
+  "labels_as_seeds": true,
+  "room_labels": [
+    {
+      "text": "SPACE A",
+      "point": [
+        1500,
+        2500
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "SPACE B",
+      "point": [
+        4500,
+        2500
+      ],
+      "evidence": "demo"
+    }
+  ],
+  "wall_runs": [
+    {
+      "id": "South",
+      "members": [
+        "W1",
+        "W6",
+        "W7"
+      ],
+      "coord": "y",
+      "feature": "max_face",
+      "value_mm": 100,
+      "tolerance_mm": 0,
+      "ref": "Demo south inner face"
+    },
+    {
+      "id": "East",
+      "members": [
+        "W2",
+        "W8"
+      ],
+      "coord": "x",
+      "feature": "min_face",
+      "value_mm": 5900,
+      "tolerance_mm": 0,
+      "ref": "Demo east inner face"
+    }
+  ],
+  "wall_splices": [
+    {
+      "id": "first",
+      "ends": [
+        [
+          "W1",
+          "end"
+        ],
+        [
+          "W6",
+          "end"
+        ]
+      ],
+      "coord": "x",
+      "value_mm": 2400,
+      "max_gap_mm": 1.1,
+      "ref": "Demo listed connection first"
+    },
+    {
+      "id": "second",
+      "ends": [
+        [
+          "W6",
+          "start"
+        ],
+        [
+          "W7",
+          "start"
+        ]
+      ],
+      "coord": "x",
+      "value_mm": 4400,
+      "max_gap_mm": 0.75,
+      "ref": "Demo listed connection second"
+    },
+    {
+      "id": "east",
+      "ends": [
+        [
+          "W2",
+          "end"
+        ],
+        [
+          "W8",
+          "end"
+        ]
+      ],
+      "coord": "y",
+      "value_mm": 2000,
+      "max_gap_mm": 0.25,
+      "ref": "Demo listed connection east"
+    }
+  ],
+  "clear_spans": [
+    {
+      "id": "at-west",
+      "seed": "SPACE A",
+      "point": [
+        2400,
+        2000
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "value_mm": 3800,
+      "tolerance_mm": 0,
+      "ref": "Demo interior clear length"
+    },
+    {
+      "id": "at-east",
+      "seed": "SPACE B",
+      "point": [
+        4400,
+        2000
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "value_mm": 3800,
+      "tolerance_mm": 0,
+      "ref": "Demo interior clear length"
+    }
+  ]
+}

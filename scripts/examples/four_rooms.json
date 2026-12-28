@@ -1,0 +1,417 @@
+{
+  "purpose": "demo",
+  "units": "mm",
+  "expected_spaces": 4,
+  "outside_access_doors": [
+    "D1"
+  ],
+  "walls": [
+    {
+      "id": "W1",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        3000,
+        0
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W2",
+      "start": [
+        6000,
+        20
+      ],
+      "end": [
+        6000,
+        4000
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W3",
+      "start": [
+        6000,
+        4000
+      ],
+      "end": [
+        0,
+        4000
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W4",
+      "start": [
+        0,
+        4000
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W5",
+      "start": [
+        3000,
+        0
+      ],
+      "end": [
+        3000,
+        4000
+      ],
+      "thickness": 100,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W6",
+      "start": [
+        3000,
+        20
+      ],
+      "end": [
+        6000,
+        20
+      ],
+      "thickness": 160,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W7",
+      "start": [
+        0,
+        3000
+      ],
+      "end": [
+        6000,
+        3000
+      ],
+      "thickness": 120,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    }
+  ],
+  "openings": [
+    {
+      "id": "D1",
+      "kind": "door",
+      "wall": "W1",
+      "center": [
+        1500,
+        0
+      ],
+      "width": 900,
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "A",
+        "right": "$outside",
+        "ref": "Demo relationship evidence",
+        "opens_into": "A"
+      }
+    },
+    {
+      "id": "D2",
+      "kind": "door",
+      "wall": "W5",
+      "center": [
+        3000,
+        2000
+      ],
+      "width": 900,
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "A",
+        "right": "B",
+        "ref": "Demo relationship evidence",
+        "opens_into": "A"
+      }
+    },
+    {
+      "id": "C1",
+      "kind": "window",
+      "wall": "W3",
+      "center": [
+        1500,
+        4000
+      ],
+      "width": 1200,
+      "evidence": "demo",
+      "adjacency": {
+        "left": "C",
+        "right": "$outside",
+        "ref": "Demo relationship evidence"
+      }
+    },
+    {
+      "id": "D3",
+      "kind": "door",
+      "wall": "W7",
+      "center": [
+        1500,
+        3000
+      ],
+      "width": 800,
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "C",
+        "right": "A",
+        "ref": "Demo relationship evidence",
+        "opens_into": "C"
+      }
+    },
+    {
+      "id": "D4",
+      "kind": "door",
+      "wall": "W7",
+      "center": [
+        4500,
+        3000
+      ],
+      "width": 800,
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "D",
+        "right": "B",
+        "ref": "Demo relationship evidence",
+        "opens_into": "D"
+      }
+    }
+  ],
+  "room_labels": [
+    {
+      "text": "甲室",
+      "point": [
+        1150,
+        1950
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "乙室",
+      "point": [
+        4650,
+        2100
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "丙室",
+      "point": [
+        430,
+        3420
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "丁室",
+      "point": [
+        5250,
+        3420
+      ],
+      "evidence": "demo"
+    }
+  ],
+  "wall_runs": [
+    {
+      "id": "south",
+      "members": [
+        "W1",
+        "W6"
+      ],
+      "coord": "y",
+      "feature": "max_face",
+      "value_mm": 100,
+      "tolerance_mm": 0,
+      "ref": "Demo: south interior face"
+    }
+  ],
+  "columns": [
+    {
+      "id": "K3",
+      "center": [
+        4400,
+        20
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "walls": [
+        "W6"
+      ],
+      "evidence": "demo",
+      "ref": "Demo joint K3"
+    },
+    {
+      "id": "K4",
+      "center": [
+        3000,
+        0
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "walls": [
+        "W1",
+        "W6",
+        "W5"
+      ],
+      "evidence": "demo",
+      "ref": "Demo joint K4"
+    },
+    {
+      "id": "KX",
+      "center": [
+        3000,
+        3000
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "walls": [
+        "W5",
+        "W7"
+      ],
+      "evidence": "demo",
+      "ref": "Demo joint KX"
+    }
+  ],
+  "room_seeds": [
+    {
+      "id": "A",
+      "point": [
+        1000,
+        1600
+      ],
+      "evidence": "demo"
+    },
+    {
+      "id": "B",
+      "point": [
+        4700,
+        1400
+      ],
+      "evidence": "demo"
+    },
+    {
+      "id": "C",
+      "point": [
+        1800,
+        3620
+      ],
+      "evidence": "demo"
+    },
+    {
+      "id": "D",
+      "point": [
+        4900,
+        3340
+      ],
+      "evidence": "demo"
+    }
+  ],
+  "wall_corners": [
+    {
+      "id": "SE",
+      "members": [
+        "W6",
+        "W2"
+      ],
+      "face_points_mm": [
+        [
+          5900,
+          100
+        ],
+        [
+          6100,
+          -60
+        ]
+      ],
+      "max_shift_mm": 180,
+      "tolerance_mm": 0,
+      "ref": "Demo control at southeast corner, both inside and outside faces meet"
+    }
+  ],
+  "clear_spans": [
+    {
+      "id": "NET-A",
+      "seed": "A",
+      "point": [
+        500,
+        1400
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "value_mm": 2840,
+      "tolerance_mm": 0,
+      "ref": "Demo A at X=500 between wall faces"
+    },
+    {
+      "id": "NET-B",
+      "seed": "B",
+      "point": [
+        4700,
+        1400
+      ],
+      "direction": [
+        1,
+        0
+      ],
+      "value_mm": 2850,
+      "tolerance_mm": 0,
+      "ref": "Demo B at Y=1400 between wall faces"
+    },
+    {
+      "id": "NET-C",
+      "seed": "C",
+      "point": [
+        1200,
+        3150
+      ],
+      "direction": [
+        1,
+        0
+      ],
+      "value_mm": 2700,
+      "tolerance_mm": 0,
+      "ref": "Demo C at Y=3150 to column KX"
+    },
+    {
+      "id": "NET-D",
+      "seed": "D",
+      "point": [
+        5250,
+        3340
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "value_mm": 840,
+      "tolerance_mm": 0,
+      "ref": "Demo D at X=5250 between wall faces"
+    }
+  ]
+}

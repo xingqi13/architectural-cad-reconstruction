@@ -42,14 +42,11 @@ python scripts/audit_dxf.py INPUT.dxf --layers WALL_1 WALL_2 --unit-mm 1 --gap-m
 
 脚本按端点对其他直线段的距离列出近缺口，并报告线段穿越／重叠。洞口、构造缝、平行墙面、圆弧、插入块和投影关系均可能导致误报或漏报；报告明确列出未处理的对象类型。永远不要直接把候选列表应用为自动闭合或自动移动。DXF 文件和依赖参照存在不代表 DWG 已经打开或图纸完整。
 
-## 用 AutoCAD 批量生成已核定的对称直墙
+## 普通 CAD 平面复核与校准
 
-`cad_batch.py` 读取已从原图核定的墙中心线、墙厚、洞口和预期空间数据。输入示例见 [合成住宅片段](../scripts/cad_batch_example.json)。依赖 ezdxf 和 Shapely 2。用当前技能根目录下的 `scripts` 路径运行，并把输出与过程目录放在项目指定位置。
+先按 [平面推理与验收](plan-topology.md) 从源图核对轴线、墙厚、柱边、洞口和逐间净空。按 [逐间复查与样例](space-review.md) 准备数据、运行命令和解读结果。依赖见 [requirements.txt](../requirements.txt)。
 
-```text
-python scripts/cad_batch.py --input WALLS.json --output NEW_DIR --work SCRATCH_DIR
-```
-
-支持直墙和基线两侧等宽墙体，生成可编辑墙轮廓、实际洞口与门窗块。存在明确的非对称偏移、异厚共面、曲线、复杂墙柱节点或楼梯时，按已经核定的控制面生成相应几何。脚本的候选空间和门洞检查属于预检，整层逐房围护、实际洞口及流线仍按 [平面推理与验收](plan-topology.md) 检查。
-
-需要 DWG 时，在确认本机已装有 AutoCAD Core Console 后，可另加 `--accoreconsole "<已确认的 accoreconsole.exe 路径>"`。用 AutoCAD 重新打开保存后的 DWG 并检查整张图及修改节点。输出缺少有效 DWG 时，按实际生成的 DXF 报告结果。
+- 用 `wall_control.py` 诊断微缝和角度。明确给出依据、限值和控制尺寸后可生成新副本。
+- 用 `cad_batch.py` 生成对称直墙轮廓、矩形柱、实际洞口和门窗块，重读 DXF。选用已确认可用的 AutoCAD Core Console 可另存 DWG 并重开回读。
+- 用 `recheck_plan.py` 对同一模型的最终 DXF 或重开 DWG 后导出的 DXF 复核。不要将任意第三方图纸直接按此数据约定验收。
+- 用 `calibrate_plan.py` 将平面像素配准到毫米坐标，以独立控制点检查误差。标高拟合仍用 `calibrate_section.py`。

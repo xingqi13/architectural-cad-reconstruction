@@ -1,0 +1,99 @@
+{
+  "units": "mm",
+  "moves": [
+    {
+      "wall": "W1",
+      "coord": "y",
+      "feature": "axis",
+      "value_mm": 0,
+      "max_shift_mm": 0.7,
+      "max_rotation_deg": 0.01,
+      "ref": "Demo axis W1"
+    },
+    {
+      "wall": "W6",
+      "coord": "y",
+      "feature": "axis",
+      "value_mm": 0,
+      "max_shift_mm": 0.5,
+      "max_rotation_deg": 0.01,
+      "ref": "Demo axis W6"
+    },
+    {
+      "wall": "W7",
+      "coord": "y",
+      "feature": "axis",
+      "value_mm": 0,
+      "max_shift_mm": 0.25,
+      "max_rotation_deg": 0.01,
+      "ref": "Demo axis W7"
+    },
+    {
+      "wall": "W2",
+      "coord": "x",
+      "feature": "axis",
+      "value_mm": 6000,
+      "max_shift_mm": 0.25,
+      "max_rotation_deg": 0.01,
+      "ref": "Demo axis W2"
+    }
+  ],
+  "dimensions": [
+    {
+      "from": [
+        "W1",
+        "start"
+      ],
+      "to": [
+        "W1",
+        "end"
+      ],
+      "coord": "x",
+      "value_mm": 2400,
+      "tolerance_mm": 0,
+      "ref": "Demo axis length W1"
+    },
+    {
+      "from": [
+        "W6",
+        "start"
+      ],
+      "to": [
+        "W6",
+        "end"
+      ],
+      "coord": "x",
+      "value_mm": 2000,
+      "tolerance_mm": 0,
+      "ref": "Demo axis length W6"
+    },
+    {
+      "from": [
+        "W7",
+        "start"
+      ],
+      "to": [
+        "W7",
+        "end"
+      ],
+      "coord": "x",
+      "value_mm": 1600,
+      "tolerance_mm": 0,
+      "ref": "Demo axis length W7"
+    },
+    {
+      "from": [
+        "W2",
+        "start"
+      ],
+      "to": [
+        "W2",
+        "end"
+      ],
+      "coord": "y",
+      "value_mm": 2000,
+      "tolerance_mm": 0,
+      "ref": "Demo axis length W2"
+    }
+  ]
+}

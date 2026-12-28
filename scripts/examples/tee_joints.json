@@ -1,0 +1,347 @@
+{
+  "purpose": "demo",
+  "units": "mm",
+  "expected_spaces": 4,
+  "outside_access_doors": [
+    "DOA",
+    "DOB",
+    "DOC",
+    "DOD"
+  ],
+  "walls": [
+    {
+      "id": "S",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        12000,
+        0
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "E",
+      "start": [
+        12000,
+        0
+      ],
+      "end": [
+        12000,
+        9000
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "N",
+      "start": [
+        12000,
+        9000
+      ],
+      "end": [
+        0,
+        9000
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "W",
+      "start": [
+        0,
+        9000
+      ],
+      "end": [
+        0,
+        0
+      ],
+      "thickness": 200,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "H",
+      "start": [
+        0,
+        4200
+      ],
+      "end": [
+        12000,
+        4200
+      ],
+      "thickness": 120,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "B",
+      "start": [
+        3500,
+        0
+      ],
+      "end": [
+        3500,
+        4200
+      ],
+      "thickness": 300,
+      "alignment": "orthogonal",
+      "evidence": "demo"
+    },
+    {
+      "id": "D",
+      "start": [
+        5800,
+        0
+      ],
+      "end": [
+        8950,
+        4200
+      ],
+      "thickness": 200,
+      "alignment": "as_drawn",
+      "evidence": "demo"
+    }
+  ],
+  "openings": [
+    {
+      "id": "DOA",
+      "wall": "S",
+      "center": [
+        1600,
+        0
+      ],
+      "width": 900,
+      "kind": "door",
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "A",
+        "right": "$outside",
+        "opens_into": "A",
+        "ref": "Demo access"
+      }
+    },
+    {
+      "id": "DOB",
+      "wall": "S",
+      "center": [
+        4900,
+        0
+      ],
+      "width": 900,
+      "kind": "door",
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "B",
+        "right": "$outside",
+        "opens_into": "B",
+        "ref": "Demo access"
+      }
+    },
+    {
+      "id": "DOC",
+      "wall": "S",
+      "center": [
+        9400,
+        0
+      ],
+      "width": 900,
+      "kind": "door",
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "C",
+        "right": "$outside",
+        "opens_into": "C",
+        "ref": "Demo access"
+      }
+    },
+    {
+      "id": "DOD",
+      "wall": "N",
+      "center": [
+        9700,
+        9000
+      ],
+      "width": 900,
+      "kind": "door",
+      "swing": "left",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "D",
+        "right": "$outside",
+        "opens_into": "D",
+        "ref": "Demo access"
+      }
+    },
+    {
+      "id": "GL",
+      "wall": "H",
+      "center": [
+        1900,
+        4200
+      ],
+      "width": 1200,
+      "kind": "window",
+      "evidence": "demo",
+      "adjacency": {
+        "left": "D",
+        "right": "A",
+        "ref": "Demo glazing"
+      }
+    }
+  ],
+  "room_labels": [
+    {
+      "text": "A",
+      "point": [
+        1300,
+        2300
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "B",
+      "point": [
+        5050,
+        2300
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "C",
+      "point": [
+        10200,
+        2300
+      ],
+      "evidence": "demo"
+    },
+    {
+      "text": "D",
+      "point": [
+        3300,
+        6500
+      ],
+      "evidence": "demo"
+    }
+  ],
+  "room_seeds": [
+    {
+      "id": "A",
+      "point": [
+        1300,
+        2300
+      ],
+      "evidence": "demo"
+    },
+    {
+      "id": "B",
+      "point": [
+        5050,
+        2300
+      ],
+      "evidence": "demo"
+    },
+    {
+      "id": "C",
+      "point": [
+        10200,
+        2300
+      ],
+      "evidence": "demo"
+    },
+    {
+      "id": "D",
+      "point": [
+        3300,
+        6500
+      ],
+      "evidence": "demo"
+    }
+  ],
+  "wall_tees": [
+    {
+      "id": "B-S",
+      "branch": "B",
+      "end": "start",
+      "host": "S",
+      "face_points_mm": [
+        [
+          3350,
+          100
+        ],
+        [
+          3650,
+          100
+        ]
+      ],
+      "max_shift_mm": 150,
+      "tolerance_mm": 0,
+      "ref": "Synthetic junction B to S, straight back edge"
+    },
+    {
+      "id": "B-H",
+      "branch": "B",
+      "end": "end",
+      "host": "H",
+      "face_points_mm": [
+        [
+          3350,
+          4140
+        ],
+        [
+          3650,
+          4140
+        ]
+      ],
+      "max_shift_mm": 150,
+      "tolerance_mm": 0,
+      "ref": "Synthetic junction B to H, straight back edge"
+    },
+    {
+      "id": "D-S",
+      "branch": "D",
+      "end": "start",
+      "host": "S",
+      "face_points_mm": [
+        [
+          5750,
+          100
+        ],
+        [
+          6000,
+          100
+        ]
+      ],
+      "max_shift_mm": 175,
+      "tolerance_mm": 0,
+      "ref": "Synthetic junction D to S, straight back edge"
+    },
+    {
+      "id": "D-H",
+      "branch": "D",
+      "end": "end",
+      "host": "H",
+      "face_points_mm": [
+        [
+          8780,
+          4140
+        ],
+        [
+          9030,
+          4140
+        ]
+      ],
+      "max_shift_mm": 175,
+      "tolerance_mm": 0,
+      "ref": "Synthetic junction D to H, straight back edge"
+    }
+  ]
+}

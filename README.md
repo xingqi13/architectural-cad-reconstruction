@@ -4,13 +4,16 @@
 
 ![技能图标](logo.png)
 
-## WorkBuddy 1.1.3
+## WorkBuddy 1.1.4
 
-[下载正式安装包](https://github.com/xingqi13/architectural-cad-reconstruction/releases/download/v1.1.3/WorkBuddy_architectural-cad-reconstruction_1.1.3_WB.zip) · [查看成果示例](https://openboxstudio.cn/products/os_00dea5c3e5630af6)
+[下载 1.1.4 安装包](https://github.com/xingqi13/architectural-cad-reconstruction/releases/download/v1.1.4/WorkBuddy_architectural-cad-reconstruction_1.1.4_WB.zip) · [官网使用示例](https://openboxstudio.cn/products/os_00dea5c3e5630af6)
 
-附件保留平台提交包的原始字节，包内 README 的候选版标记为提交时记录。1.1.3 已在 WorkBuddy 发布。SHA-256 为 `8b67bafca7a266a41d8b71f3437fe2f1eed2f96e87675ffa73076d0c774f09b7`。
+GitHub 附件与提交 WorkBuddy 审核的 ZIP 完全一致。包内“候选版”是打包时的标记。商城版本和价格以原商品页为准。
 
-在 1.1.2 基础上增加运行环境检查、墙线接缝复量与 DXF 单位不一致提示。
+SHA-256 为 `066ae03e3bf436b55f0c51c248b1ba7dbf33f0c73499586aec52d48d15782509`。
+
+
+基于 1.1.3。优先核对每间房的闭合与方正，增加带证据的墙端纠偏、不同墙厚共面检查、矩形柱交接、洞口与门扇检查、导出图回读和独立留点校准。查看 [逐间复查与样例](references/space-review.md) 可复现两室与四室合成练习。
 
 技能入口内置逐层绘图与验收步骤，并附天正修墙角、重合墙定位、带洞宿主保护和小井误识别示例。可直接从技能入口进入[墙体交接手册](references/tarch-joins.md)和[可选脚本说明](references/tools.md)。Windows 原生构件示例需要已安装的兼容天正、AutoCAD 和 pywin32。
 
@@ -31,28 +34,22 @@
 
    > 使用建筑纸图识读与CAD重建技能，根据扫描纸质图重建可编辑 CAD。先理解外围、房间、墙柱和流线，再核查门窗、楼梯及各层柱位；无法确认的内容标注待现场核实，并提供修改前后的局部对照。
 
-如 WorkBuddy 开放平台要求上传 ZIP，请将仓库内的 `SKILL.md`、`logo.png`、`references/` 和 `scripts/` 放在 ZIP 根目录，而不是再包一层父文件夹。在 Windows PowerShell 中，可以在仓库目录运行：
-
-```powershell
-Compress-Archive -LiteralPath .\SKILL.md,.\logo.png,.\references,.\scripts,.\LICENSE,.\requirements.txt,.\README.md -DestinationPath ..\architectural-cad-reconstruction-workbuddy.zip
-```
-
-头像为 512×512 PNG，可在平台要求时单独上传。页面、安装入口和兼容性以所用 WorkBuddy 版本为准。
+安装包沿用原 WB 版的根目录入口 `SKILL.md`。保留 `references/`、`scripts/`、`logo.png`、`README.md`、`requirements.txt` 和 `LICENSE`。使用时保持相对目录结构。
 
 ## 环境与脚本
 
-辅助脚本需要 Python 3；PDF 盘点需要 PyMuPDF，DXF 检查需要 ezdxf 与 Shapely 2。依赖可按需安装：
+PDF 盘点需要 PyMuPDF，几何检查需要 ezdxf 和 Shapely 2，预览使用 Matplotlib。先检查已有 Python 环境，仅在获准后按需安装依赖。
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-在仓库目录执行以下命令，或改为实际脚本的绝对路径：
+在技能根目录运行，输入文件和输出路径按实际项目替换。每个命令使用独立的新报告路径。
 
 ```bash
-python scripts/inspect_pdf.py INPUT.pdf --out NEW_REPORT.json
+python scripts/inspect_pdf.py INPUT.pdf --out PDF_REPORT.json
 python scripts/audit_dxf.py INPUT.dxf --layers WALL --unit-mm 1 --gap-mm 10 --out NEW_REPORT.json
-python scripts/calibrate_section.py CONTROLS.json --out NEW_REPORT.json
+python scripts/calibrate_section.py CONTROLS.json --out SECTION_REPORT.json
 ```
 
 输入示例、参数含义和限制见 [脚本说明](references/tools.md)。几何检查只生成候选清单，门洞、构造缝和不同构件可能带来误报；不得自动把所有缺口封闭或强制移动柱子。

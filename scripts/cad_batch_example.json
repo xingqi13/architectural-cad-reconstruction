@@ -15,6 +15,7 @@
     {"id": "D2", "kind": "door", "wall": "W5", "center": [3000, 2000], "width": 900, "swing": "left", "evidence": "demo"},
     {"id": "C1", "kind": "window", "wall": "W3", "center": [1500, 4000], "width": 1200, "evidence": "demo"}
   ],
+  "labels_as_seeds": true,
   "room_labels": [
     {"text": "SPACE A", "point": [1500, 2500], "evidence": "demo"},
     {"text": "SPACE B", "point": [4500, 2500], "evidence": "demo"}

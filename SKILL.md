@@ -2,25 +2,33 @@
 name: architectural-cad-reconstruction
 display_name: 建筑纸图识读与CAD重建
 display_name_en: Architectural-Drawing-Understanding-and-CAD-Reconstruction
-description: 从空间完整性入手，识读扫描建筑图、重建可编辑 CAD，也可复核已有图纸。先辨认房间、走廊、楼梯间和井道的用途与相邻关系，再沿每个空间的边界走一圈，核对哪些位置应由墙分隔，门应通向哪里，窗应落在哪面墙上，哪些位置原本就开敞。发现围护中断、通道被堵或门窗错位时，对照原图修正，再从墙两侧的相邻空间分别复查。优先使用天正建筑原生构件。没有天正时，用普通 AutoCAD 的可编辑图元和块完成重建与检查。
-description_zh: 从空间完整性入手，识读扫描建筑图、重建可编辑 CAD，也可复核已有图纸。先辨认房间、走廊、楼梯间和井道的用途与相邻关系，再沿每个空间的边界走一圈，核对哪些位置应由墙分隔，门应通向哪里，窗应落在哪面墙上，哪些位置原本就开敞。发现围护中断、通道被堵或门窗错位时，对照原图修正，再从墙两侧的相邻空间分别复查。优先使用天正建筑原生构件。没有天正时，用普通 AutoCAD 的可编辑图元和块完成重建与检查。
-description_en: Reconstruct editable CAD from scans or review an existing floor plan room by room. Trace boundaries, identify intentional openings, and check which spaces each door connects and which wall hosts each window. Compare discrepancies with the source and recheck both sides after repairs. Prefer native TArch components, or use editable AutoCAD entities and blocks when TArch is unavailable.
+description: 识读扫描建筑图，重建可编辑 CAD，也可逐间复核已有平面。优先检查空间闭合与方正，定位串房、外围漏缝、长墙偏移和墙柱错接。验算时临时封住已核实的门窗，交付图保留真实洞口。按原图保护斜墙、错台和标注尺寸，保存后重开复核。优先使用天正原生构件，缺少天正时使用普通 AutoCAD 图元和块。
+description_zh: 识读扫描建筑图，重建可编辑 CAD，也可逐间复核已有平面。优先检查空间闭合与方正，定位串房、外围漏缝、长墙偏移和墙柱错接。验算时临时封住已核实的门窗，交付图保留真实洞口。按原图保护斜墙、错台和标注尺寸，保存后重开复核。优先使用天正原生构件，缺少天正时使用普通 AutoCAD 图元和块。
+description_en: Reconstruct editable CAD from scans or review floor plans room by room. Check enclosure, corner angles, long wall alignment and column joints. Temporarily close verified openings for analysis and keep them open in the drawing. Preserve documented slopes, offsets and dimensions. Reopen the saved drawing for review. Prefer native TArch components or use editable AutoCAD entities and blocks.
 examples_zh:
-  - 将扫描的旧建筑平面图识读并重建为可编辑 CAD，核查房间围护、门窗和通行关系。
-  - 对照多层平面核查柱与轴网、墙柱节点和楼梯连接，标出待现场核实问题。
+  - 从扫描平面重建可编辑 CAD，逐间查漏缝和串房，重开图纸确认门窗洞口保留。
+  - 对照轴线和图载尺寸复核长墙通线、墙柱交接与错角，保留图载斜墙和错台。
   - 检查扫描剖面图的楼板、梁、楼梯、坡道和标高关系，并修正有依据的错误。
 examples_en:
-  - Reconstruct editable CAD plans from scanned paper drawings and review rooms, openings and circulation.
-  - Compare columns, grids and stair connections across floors and flag field checks.
-  - Review slab, beam, stair, ramp and level relationships in a scanned section.
-version: 1.1.3
+  - Reconstruct a scanned plan, check each room for leaks or merged spaces, and reopen the drawing to verify the openings.
+  - Check wall alignment, column joints and corner angles against grids and dimensions while preserving documented slopes and offsets.
+  - Check slabs, beams, stairs, ramps and levels in a scanned section and correct errors supported by the drawing.
+version: 1.1.4
 author: Codex
 agent_created: true
 ---
 
 # 建筑纸图识读与CAD重建
 
-从空间完整性入手，识读扫描建筑图、重建可编辑 CAD，也可复核已有图纸。先辨认房间、走廊、楼梯间和井道的用途与相邻关系，再沿每个空间的边界走一圈，核对哪些位置应由墙分隔，门应通向哪里，窗应落在哪面墙上，哪些位置原本就开敞。发现围护中断、通道被堵或门窗错位时，对照原图修正，再从墙两侧的相邻空间分别复查。优先使用天正建筑原生构件。没有天正时，用普通 AutoCAD 的可编辑图元和块完成重建与检查。
+识读扫描建筑图，重建可编辑 CAD，也可逐间复核已有平面。优先检查空间闭合与方正，定位串房、外围漏缝、长墙偏移和墙柱错接。验算时临时封住已核实的门窗，交付图保留真实洞口。按原图保护斜墙、错台和标注尺寸，保存后重开复核。优先使用天正原生构件，缺少天正时使用普通 AutoCAD 图元和块。
+
+## 平面优先核查空间闭合与方正
+
+1. 按楼层逐间登记预期空间，在各房间、走道及井道的净空内各取一个有原图依据的种子点，另记开敞边界、天井与出入口。先复核轴线分区，再核对有墙厚和柱子的实际净空。逐点查漏到室外、两点串入同一空间、无对应点、落墙压柱。总数相同也要核对每一间。
+2. 只在验算副本中临时封住已核实的门窗，查两侧墙端、洞宽、宿主、门扇扫掠及相邻房间。交付图保留真实开口。逐段量长墙两面、柱边、转角和异厚墙控制面。图载净距按指定断面在重开图上量到实际墙面或柱边，穿过门窗时另核量距基准。分别记录是否正交与是否矩形，保留有依据的斜墙、凹角、错台与开敞关系。
+3. 原图证据、允许位移、允许转角和受约束尺寸齐全时，才在新副本局部纠偏。复量两端、邻墙、洞口和受影响的房间。有冲突列待核。最后重开实际导出图复查几何、文字与预览，分开记录通过项、待核项和未检查范围。
+
+普通二维直墙的可选流程见 [逐间复查与样例](references/space-review.md)。`scripts/wall_control.py` 诊断或生成纠偏副本，`scripts/cad_batch.py` 出图并回读，`scripts/recheck_plan.py` 可单独复核同一模型的受控 DXF。未明确指定种子时不得写成已逐间核验。天正图按下文在原生环境复查。
 
 ## 先界定范围和证据
 
@@ -51,7 +59,7 @@ agent_created: true
 
 - 根据真实图纸建立 CAD 图层、线型、单位、轴网、墙、柱、门窗、楼梯、文字和必要标注。扫描图只作参考底图，目标是可编辑实体；区别原始值与估算值。生成 DXF 后可使用本机可用 CAD 软件真正导出 DWG；不得把 DXF 改扩展名当 DWG，也不得在没有实际转换时声称生成了 DWG。
 - 按“外围—逐空间—墙柱—门窗及流线—楼梯电梯—平立剖对应”的次序核查。对用户截图建立逐箭头定位、依据、处理状态和复核记录；已处理、仅候选、待现场核实、未检查分别列明。对重要修改导出源图与修改后局部对照，保留整体图预览。
-- 可按 @references/tools.md 使用随包只读检查脚本：`scripts/inspect_pdf.py`、`scripts/audit_dxf.py`、`scripts/calibrate_section.py`。缺口和相交结果只是候选，必须结合门窗、构造缝和图面人工判断；严禁依据脚本批量封堵洞口或移动柱子。
+- 只读盘点可用 `scripts/inspect_pdf.py`、`scripts/audit_dxf.py` 和 `scripts/calibrate_section.py`。平面配准可用 `scripts/calibrate_plan.py`，须用独立留出点验证。参数见 [脚本说明](references/tools.md)。接近、相交和像素误差只提示复核，禁止据此批量封口、拉直墙体或移柱。
 - 完成后在实际可用 CAD 程序中重新打开 DWG，检查单位、图层、图元、文字、块、外部参照、整图及修改节点；列明已做的程序检查和软件内检查。无法重开或缺少 CAD 时如实说明，不把文件存在当作原生软件验收。
 - 交付可编辑图纸、必要参照和简明核查说明，记录范围、源图页、已修改项、未完成项、估算依据和现场需核事项。几何与空间检查不等于结构承载力、消防、无障碍或规范审查，不给出未经专业复核的合格结论。
 
